@@ -1,0 +1,4 @@
+# Netlify site for Educlass (static HTML/CSS, no build step).
+# In Netlify, set Base directory to "Educlass".
+[build]
+  publish = "."

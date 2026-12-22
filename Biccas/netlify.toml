@@ -1,0 +1,4 @@
+# Netlify site for Biccas (static HTML/CSS, no build step).
+# In Netlify, set Base directory to "Biccas".
+[build]
+  publish = "."

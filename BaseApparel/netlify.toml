@@ -1,0 +1,4 @@
+# Netlify site for BaseApparel (static HTML/CSS, no build step).
+# In Netlify, set Base directory to "BaseApparel".
+[build]
+  publish = "."

@@ -1,6 +1,7 @@
 import { NavLink, Outlet, useNavigate } from 'react-router-dom';
 import { useAppDispatch, useAppSelector } from '../store/hooks';
 import { clearUser } from '../store/slices/userSlice';
+import { isDemoMode } from '../api/client';
 
 function linkClass({ isActive }: { isActive: boolean }) {
   return `navLink ${isActive ? 'navLinkActive' : ''}`;
@@ -51,6 +52,12 @@ export function AppShell() {
       </header>
       <main className="appShell">
         <div className="container">
+          {isDemoMode ? (
+            <p className="muted" role="note" style={{ margin: '0 0 16px', fontSize: 13 }}>
+              Demo mode: there is no live server. Your data is saved in this
+              browser only. Try signing in as <strong>admin@demo.election</strong>.
+            </p>
+          ) : null}
           <Outlet />
         </div>
       </main>

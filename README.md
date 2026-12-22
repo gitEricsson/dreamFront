@@ -76,3 +76,13 @@ An election management system built with React and TypeScript, featuring user au
 4. Open the provided URL (usually `http://localhost:5173`) in a browser.
 
 For projects with package.json (like Calculator and Election), you may need to install dependencies with `npm install` and run the development server with `npm run dev`.
+
+## Deploying to Netlify
+
+Biccas, Educlass, BaseApparel and Election each have a `netlify.toml`, so each one can be its own Netlify site from this one repo:
+
+1. In Netlify, choose **Add new site → Import an existing project** and pick this repo.
+2. Set **Base directory** to the project folder (`Biccas`, `Educlass`, `BaseApparel` or `Election`). Netlify reads the rest from that folder's `netlify.toml`.
+3. Deploy. Repeat for each project.
+
+Election has no hosted backend, so its Netlify build sets `VITE_DEMO_MODE=true`. That serves the API from an in-browser mock (`Election/src/api/demoBackend.ts`) that saves to `localStorage` and comes with sample elections. Sign in as `admin@demo.election` to manage them. To use a real backend, remove `VITE_DEMO_MODE` and set `VITE_API_BASE_URL`.

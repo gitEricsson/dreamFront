@@ -1,0 +1,17 @@
+# Netlify site for the Election app (Vite + React + TypeScript).
+# In Netlify, set Base directory to "Election".
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  NODE_VERSION = "22"
+  # No hosted backend: serve the API from an in-browser mock (src/api/demoBackend.ts).
+  # Remove this and set VITE_API_BASE_URL to use a real backend.
+  VITE_DEMO_MODE = "true"
+
+# Single-page app: let React Router handle every path.
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
